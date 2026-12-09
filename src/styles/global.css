@@ -176,14 +176,6 @@ p, li { text-wrap: pretty; }
 .prose li { margin-bottom: 0.3rem; }
 .prose li::marker { color: var(--muted); }
 .intro { font-family: var(--serif); font-size: 1.35rem; line-height: 1.5; margin: 0 0 1.5rem; }
-.now-list { margin: 1.5rem 0 0; display: grid; gap: 1.25rem; }
-.now-list div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
-.now-list dt { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 0.25rem; }
-.now-list dd { margin: 0; }
-@media (max-width: 540px) {
-  .now-list div { grid-template-columns: 1fr; gap: 0.15rem; }
-}
-
 /* ---------- Library ---------- */
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 2rem 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
 .cover {

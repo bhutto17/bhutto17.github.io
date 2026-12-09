@@ -1,4 +1,4 @@
-// Everything a visitor reads, outside of projects and the Now page, lives here.
+// Everything a visitor reads, outside of projects and books, lives here.
 // DRAFT WORDS: Faizan rewrites these before the site goes live.
 // ==words== draws the highlighter. Keep it to 2–3 phrases per block.
 

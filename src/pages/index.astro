@@ -4,10 +4,8 @@ import Rich from '../components/Rich.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { site, home } from '../data/site';
 import { projects } from '../data/projects';
-import { now } from '../data/now';
 
 const featured = projects.filter((p) => p.featured);
-const building = now.items.find((i) => i.label === 'Building');
 ---
 <Base swipe>
   <section class="hero">
@@ -27,12 +25,4 @@ const building = now.items.find((i) => i.label === 'Building');
     {featured.map((p) => <ProjectRow project={p} />)}
     <a class="hov more" href="/projects/">All projects →</a>
   </section>
-
-  {building && (
-    <section aria-labelledby="now">
-      <h2 class="label" id="now">now · {now.updated}</h2>
-      <p>{building.text}</p>
-      <a class="hov more" href="/now/">More on the Now page →</a>
-    </section>
-  )}
 </Base>

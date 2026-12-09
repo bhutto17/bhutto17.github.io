@@ -1,6 +1,6 @@
 # faizanbhutto.com
 
-My personal site: projects, an about page, a now page, and a library. Built with [Astro](https://astro.build), plain CSS, and no client framework.
+My personal site: projects, an about page, and a library. Built with [Astro](https://astro.build), plain CSS, and no client framework.
 
 Two details make it mine:
 - **A highlighter.** My name and key phrases are marked like a page in a book; links highlight on hover.
@@ -13,7 +13,6 @@ All copy lives in `src/data/`:
 |---|---|
 | `site.ts` | Name, links, home hero, About page |
 | `projects.ts` | Projects and their receipts |
-| `now.ts` | The Now page |
 | `books.ts` | The Library (the nav shows it once a book is added) |
 
 Markup inside the copy:
