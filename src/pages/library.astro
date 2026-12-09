@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { books } from '../data/books';
+---
+<Base title="Library" description="Books that shaped how Faizan Bhutto works with data.">
+  <section class="page">
+    <h1>Library</h1>
+    <p class="lede">Books that changed how I work with data, with a line on why.</p>
+    {books.length === 0 ? (
+      <p class="hint">The shelf is being stocked.</p>
+    ) : (
+      <ul class="shelf">
+        {books.map((b) => (
+          <li class="book">
+            <div class:list={['cover', `shelf-${b.shelf ?? 'ink'}`, { 'has-img': b.cover }]}>
+              {b.cover ? (
+                <img src={b.cover} alt={`Cover of ${b.title}`} loading="lazy" width="200" height="300" />
+              ) : (
+                <>
+                  <span class="cover-title">{b.title}</span>
+                  <span class="cover-author">{b.author}</span>
+                </>
+              )}
+            </div>
+            <p><strong>{b.title}</strong>{b.why}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>

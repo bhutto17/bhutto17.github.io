@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { now } from '../data/now';
+---
+<Base title="Now" description="What Faizan Bhutto is focused on right now.">
+  <article class="page prose">
+    <h1>Now</h1>
+    <p class="updated">Updated {now.updated}</p>
+    <p class="intro">{now.intro}</p>
+    <dl class="now-list">
+      {now.items.map((i) => (
+        <div><dt>{i.label.toLowerCase()}</dt><dd>{i.text}</dd></div>
+      ))}
+    </dl>
+    <p class="hint" style="margin-top:2.5rem">This is a <a class="hov" href="https://nownownow.com/about">now page</a>.</p>
+  </article>
+</Base>

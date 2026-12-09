@@ -1,0 +1,14 @@
+---
+import { parseRich } from '../lib/rich';
+import { receiptLabel } from '../data/projects';
+
+interface Props {
+  text: string;
+  swipe?: boolean; // animate the highlighter in on page load
+  start?: number; // stagger index of the first highlight
+}
+
+const { text, swipe = false, start = 0 } = Astro.props;
+const parts = parseRich(text, start);
+---
+{parts.map((s) => s.kind === 'text' ? s.value : s.kind === 'hl' ? <span class:list={['hl', 'inline', { swipe, tight: s.tight }]} style={swipe ? `--i:${s.index}` : undefined}>{s.value}</span> : <button type="button" class="num hov" aria-expanded="false" aria-controls={`r-${s.id}`}>{receiptLabel(s.id)}</button>)}

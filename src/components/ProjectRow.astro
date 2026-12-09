@@ -1,0 +1,26 @@
+---
+import Rich from './Rich.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+---
+<article class="project">
+  <h3><a class="hov" href={p.repo}>{p.title}</a><span class="ext" aria-hidden="true">↗</span></h3>
+  <p class="meta">{p.year} · {p.tags.join(' · ')}</p>
+  <p class="summary"><Rich text={p.summary} /></p>
+  {p.receipts.map((r) => (
+    <div class="receipt" id={`r-${r.id}`} role="region" aria-label={`Receipt for ${r.label}`}>
+      <p class="receipt-head"><span>receipt</span><strong>{r.label}</strong></p>
+      <dl>
+        {r.rows.map(([what, detail]) => (
+          <div><dt>{what}</dt><dd>{detail}</dd></div>
+        ))}
+      </dl>
+      <p class="receipt-foot"><a class="hov" href={p.repo}>Check it in the notebook on GitHub ↗</a></p>
+    </div>
+  ))}
+</article>
