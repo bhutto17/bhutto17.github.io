@@ -1,0 +1,38 @@
+---
+import Rich from './Rich.astro';
+import { shelfOf, type ReadBook, type UnreadBook } from '../data/books';
+import { projects } from '../data/projects';
+
+interface Props {
+  book: ReadBook | UnreadBook;
+  read: boolean;
+}
+
+const { book, read } = Astro.props;
+const take = read ? (book as ReadBook).take : undefined;
+const via = read ? undefined : (book as UnreadBook).via;
+const usedInTitle = read ? (book as ReadBook).usedIn : undefined;
+const usedIn = usedInTitle && projects.find((p) => p.title.toLowerCase() === usedInTitle.toLowerCase());
+if (usedInTitle && !usedIn) {
+  throw new Error(`books.ts: "${book.title}" is usedIn "${usedInTitle}", but projects.ts has no project with that title.`);
+}
+const where = book.link && /books\.google\.|tbm=bks/.test(book.link) ? 'Google Books' : 'View the book';
+const Wrap = book.link ? 'a' : 'div';
+---
+<li class:list={['book', { unread: !read }]}>
+  <Wrap class="book-link" href={book.link}>
+    <span class:list={['cover', `shelf-${shelfOf(book)}`]}>
+      {book.cover ? (
+        <img src={book.cover} alt="" width="400" height="600" loading="lazy" decoding="async" />
+      ) : (
+        <span class="cover-fallback" aria-hidden="true"><b>{book.title}</b><small>{book.author}</small></span>
+      )}
+      {book.link && <span class="cover-cta" aria-hidden="true">{where} ↗</span>}
+    </span>
+    <h2 class="book-title"><span class="hov">{book.title}</span>{book.link && <span class="sr-only"> ({where})</span>}</h2>
+  </Wrap>
+  <p class="book-author">{book.author}</p>
+  {take && <p class="book-take"><Rich text={take} /></p>}
+  {usedIn && <p class="book-meta">used in <a class="hov" href={usedIn.repo}>{usedIn.title}</a> ↗</p>}
+  {via && <p class="book-meta">recommended by {via}</p>}
+</li>

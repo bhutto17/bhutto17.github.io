@@ -12,6 +12,10 @@ export const site = {
   email: 'faizan.bhutto29@gmail.com',
   github: 'https://github.com/bhutto17',
   linkedin: 'https://www.linkedin.com/in/faizanbhutto',
+  // The "Recommend a book" form sends through Web3Forms (free, 250 a month).
+  // Get a key by entering your email at web3forms.com, then paste it here.
+  // The key is meant to be public. Left empty, the form opens the visitor's email app instead.
+  web3formsKey: '',
 };
 
 export const home = {

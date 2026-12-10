@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import LibraryTabs from '../../components/LibraryTabs.astro';
+import BookCard from '../../components/BookCard.astro';
+import Rich from '../../components/Rich.astro';
+import { antiLibrary, libraryCopy } from '../../data/books';
+
+const copy = libraryCopy.anti;
+const fromReaders = antiLibrary.filter((b) => b.via).length;
+---
+<Base title={copy.title} description="Books Faizan Bhutto hasn't read yet, some recommended by readers.">
+  <section class="page">
+    <LibraryTabs current="anti" />
+    <h1>{copy.title}</h1>
+    <p class="lede"><Rich text={copy.lede} /></p>
+    {antiLibrary.length > 0 && (
+      <>
+        <p class="tally">{antiLibrary.length} waiting{fromReaders > 0 && ` · ${fromReaders} from readers`}</p>
+        <ul class="shelf dense">
+          {antiLibrary.map((b) => <BookCard book={b} read={false} />)}
+        </ul>
+      </>
+    )}
+    <p class="hint">
+      {antiLibrary.length === 0 ? 'Nothing here yet. ' : ''}Know one that belongs here? <a class="hov" href="/library/recommend/">Recommend a book →</a>
+    </p>
+  </section>
+</Base>

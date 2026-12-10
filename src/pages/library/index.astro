@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import LibraryTabs from '../../components/LibraryTabs.astro';
+import BookCard from '../../components/BookCard.astro';
+import Rich from '../../components/Rich.astro';
+import { library, libraryCopy } from '../../data/books';
+
+const copy = libraryCopy.read;
+const used = library.filter((b) => b.usedIn).length;
+---
+<Base title={copy.title} description="Books that have shaped the way Faizan Bhutto thinks.">
+  <section class="page">
+    <LibraryTabs current="read" />
+    <h1>{copy.title}</h1>
+    <p class="lede"><Rich text={copy.lede} /></p>
+    {library.length === 0 ? (
+      <p class="hint">The shelf is being stocked.</p>
+    ) : (
+      <>
+        <p class="tally">{library.length} read{used > 0 && ` · ${used} used in a project`}</p>
+        <ul class="shelf">
+          {library.map((b) => <BookCard book={b} read={true} />)}
+        </ul>
+      </>
+    )}
+  </section>
+</Base>
