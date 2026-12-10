@@ -27,9 +27,7 @@ export const home = {
 export const about = {
   intro: "I'm a business analyst with 2.5+ years of experience turning maintenance, finance and operations data into reporting that ==managers, operators and leadership== use.",
   paragraphs: [
-    'Most of my work is making numbers agree with each other. I recently rebuilt a set of reliability KPIs, validated them on 324,667 work-task records, reconciled the exclusions to the exact record, and documented where older definitions didn\'t measure what their names said.',
-    'Before that I built Power BI reporting on revenue, staffing, billing and financial KPIs at a healthcare company, and earned an MS in Data Science at DePaul.',
-    "Now I'm learning AI engineering: LLM apps, agents, evals and retrieval. Same rule as my BI work: ==if a number is on the page, you can check where it came from==.",
+    'Focused on AI engineering recently, more projects coming soon.',
   ],
   tools: [
     'Power BI: DAX, Power Query, semantic models, paginated reports',
