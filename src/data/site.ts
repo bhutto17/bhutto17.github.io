@@ -39,8 +39,12 @@ export const about = {
     'MS, Data Science (Computational Methods), DePaul University, 2025 · GPA 3.84',
     'BS in Business, Management Information Systems, DePaul University, 2022 · Magna Cum Laude',
   ],
+  // href is optional: add one to make the line a link to the credential.
   certifications: [
-    'AWS Certified Cloud Practitioner · Dec 2024, valid to Dec 2027',
-    'Microsoft PL-300, Power BI Data Analyst · passed Mar 2025, recertifying Dec 2026',
-  ],
+    {
+      text: 'AWS Certified Cloud Practitioner · Dec 2024, valid to Dec 2027',
+      href: 'https://www.credly.com/badges/4d973540-6643-47b0-9b47-69c05cba0585/linked_in_profile',
+    },
+    { text: 'Microsoft PL-300, Power BI Data Analyst · passed Mar 2025, recertifying Dec 2026' },
+  ] as { text: string; href?: string }[],
 };

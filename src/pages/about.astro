@@ -16,7 +16,7 @@ import { site, about } from '../data/site';
     <ul>{about.education.map((e) => <li>{e}</li>)}</ul>
 
     <h2>Certifications</h2>
-    <ul>{about.certifications.map((c) => <li>{c}</li>)}</ul>
+    <ul>{about.certifications.map((c) => <li>{c.href ? <a class="hov" href={c.href}>{c.text}</a> : c.text}</li>)}</ul>
 
     <h2>Say hello</h2>
     <p>Email is best: <a class="hov" href={`mailto:${site.email}`}>{site.email}</a>. I'm also on <a class="hov" href={site.linkedin}>LinkedIn</a> and <a class="hov" href={site.github}>GitHub</a>.</p>
